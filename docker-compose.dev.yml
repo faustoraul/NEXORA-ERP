@@ -1,0 +1,48 @@
+﻿# NEXORA ERP V6.0 — docker-compose.dev.yml
+# Modalidad A: una PC con Docker Compose.
+# NO es HA. No usar en produccion sin revision.
+
+services:
+  traefik:
+    image: traefik:v3
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+    networks:
+      - red_nexora
+
+  bd:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: CAMBIAR
+      MARIADB_DATABASE: nexora
+      MARIADB_USER: CAMBIAR
+      MARIADB_PASSWORD: CAMBIAR
+    volumes:
+      - datos_bd:/var/lib/mysql
+    networks:
+      - red_nexora
+
+  redis:
+    image: redis:7
+    volumes:
+      - datos_redis:/data
+    networks:
+      - red_nexora
+
+volumes:
+  datos_bd:
+  datos_redis:
+
+networks:
+  red_nexora:
+    driver: bridge

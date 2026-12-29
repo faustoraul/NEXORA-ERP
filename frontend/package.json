@@ -1,0 +1,25 @@
+﻿{
+  "name": "nexora-erp-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "PENDIENTE_VERIFICAR",
+    "react-dom": "PENDIENTE_VERIFICAR"
+  },
+  "devDependencies": {
+    "typescript": "PENDIENTE_VERIFICAR",
+    "vite": "PENDIENTE_VERIFICAR",
+    "@vitejs/plugin-react": "PENDIENTE_VERIFICAR",
+    "tailwindcss": "PENDIENTE_VERIFICAR",
+    "vitest": "PENDIENTE_VERIFICAR",
+    "@playwright/test": "PENDIENTE_VERIFICAR"
+  }
+}
